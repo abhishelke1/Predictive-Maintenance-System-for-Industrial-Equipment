@@ -27,7 +27,6 @@ Using the **NASA CMAPSS Turbofan Dataset**, I built a full-stack AI application 
 ---
 
 ## 📸 Dashboard Preview
-*(Add a screenshot of your dashboard here. E.g., dashboard_screenshot.png)*
 ![Dashboard Screenshot](dashboard_screenshot.png)
 
 ---
@@ -58,52 +57,47 @@ Using the **NASA CMAPSS Turbofan Dataset**, I built a full-stack AI application 
 
 ## 🚀 How to Run Locally
 
-### 1. Clone the Repository
+### 1. Clone the repository
 
 ```bash
-git clone https://github.com/your-username/predictive-maintenance.git
-cd predictive-maintenance
-
+git clone https://github.com/abhishelke1/Predictive-Maintenance-System-for-Industrial-Equipment.git
+cd Predictive-Maintenance-System-for-Industrial-Equipment
 ```
 
-### 2. Install Dependencies
+### 2. Install the dependencies
+
+Run the commands from the repository root in a Python virtual environment. The data preparation script imports Matplotlib. The training script and dashboard use the pandas 2.x `fillna(method=...)` API.
 
 ```bash
-pip install pandas numpy scikit-learn xgboost fastapi uvicorn streamlit plotly requests
-
+python -m pip install -r requirements.txt matplotlib "pandas>=2,<3"
 ```
 
-### 3. Data Preparation & Training
+### 3. Build the local model
 
-First, process the raw data and train the AI model:
+These commands read the included `train_FD001.txt` dataset and replace `processed_train_data.csv` and `rul_model.pkl`. Training locally creates a model with your installed XGBoost version.
 
 ```bash
 python 1_data_prep.py
 python 2_train_model.py
-
 ```
 
-*(This generates `rul_model.pkl` and `processed_train_data.csv`)*
-
-### 4. Start the API Server
-
-Open a terminal and run the backend:
+### 4. Start the API
 
 ```bash
-uvicorn 3_api:app --reload
-
+python -m uvicorn 3_api:app --host 127.0.0.1 --port 8000
 ```
 
-*Server will start at: `http://127.0.0.1:8000`*
+Open [the API home page](http://127.0.0.1:8000/). Look for `Predictive Maintenance API is Online!` and leave this terminal running.
 
-### 5. Launch the Dashboard
+### 5. Run the simulation
 
-Open a **second** terminal and run the frontend:
+Open a second terminal in the same directory and activate the same virtual environment.
 
 ```bash
-streamlit run 4_dashboard.py
-
+python -m streamlit run 4_dashboard.py
 ```
+
+Open the URL printed by Streamlit and select **Start Live Simulation** in the sidebar. The dashboard replays engine 2 and sends sensor readings to `http://127.0.0.1:8000/predict`. If the chart stays empty, confirm that the API is running on port 8000.
 
 ---
 
